@@ -1,0 +1,73 @@
+\documentclass{amsart}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title[Explicit heat scheme: discrete maximum principle]{A formalized discrete maximum principle for the explicit scheme of the one-dimensional heat equation (reproduction of a classical result)}
+\author{AI research assistant (automatically generated; under independent review; not peer reviewed)}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We record and formalize in Lean~4/Mathlib the classical fact that the explicit
+(forward Euler, centred difference) scheme for $u_t=u_{xx}$ with homogeneous
+Dirichlet data does not increase the discrete maximum norm when the mesh ratio
+satisfies $0\le r\le 1/2$, together with an explicit datum showing that the
+bound fails after one step for every $r>1/2$. \emph{This is a known result};
+the note is a reproduction used to test a research pipeline and claims no novelty.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $N\ge 1$, grid points $x_j=j\Delta x$, $j=0,\dots,N+1$, and $r=\Delta t/\Delta x^2$.
+The explicit scheme reads
+\begin{equation}\label{eq:scheme}
+u^{n+1}_j=u^n_j+r\,(u^n_{j+1}-2u^n_j+u^n_{j-1}),\quad 1\le j\le N,\qquad u^{n+1}_0=u^{n+1}_{N+1}=0.
+\end{equation}
+The stability of \eqref{eq:scheme} in the maximum norm under $r\le 1/2$ is
+classical textbook material on finite difference methods. No reference was
+opened during the session in which this draft was written, so precise citations
+are deliberately omitted and will be added only after the sources have been checked.
+
+\section{Main results}
+\begin{theorem}[C1]\label{thm:C1}
+Let $0\le r\le 1/2$ and $M\in\mathbb{R}$. If $|u^0_j|\le M$ for $0\le j\le N+1$,
+then $|u^n_j|\le M$ for all $n\ge 0$ and $0\le j\le N+1$.
+\end{theorem}
+\begin{proposition}[C2]\label{prop:C2}
+Let $N=3$ and $u^0=(0,1,-1,1,0)$, so that $\max_j|u^0_j|=1$. Then $u^1_2=4r-1$; hence
+$|u^1_2|>1$ for every $r>1/2$.
+\end{proposition}
+
+\section{Proofs}
+\begin{proof}[Proof of Theorem~\ref{thm:C1}]
+By induction on $n$ it suffices to treat one step. For $1\le j\le N$, rewrite
+$u^{n+1}_j=(1-2r)u^n_j+r\,u^n_{j+1}+r\,u^n_{j-1}$. Since $r\ge 0$ and $1-2r\ge 0$,
+the three coefficients are non-negative and sum to $1$, so
+$|u^{n+1}_j|\le (1-2r)M+rM+rM=M$. At $j\in\{0,N+1\}$, $|u^{n+1}_j|=0\le|u^n_0|\le M$
+(here $M\ge 0$ follows from the hypothesis at $j=0$).
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:C2}]
+$u^1_2=-1+r(1-2(-1)+1)=4r-1$, and $4r-1>1$ iff $r>1/2$.
+\end{proof}
+
+\section{Formalization}
+Lean file \texttt{HeatMax/Basic.lean}. Grid functions are maps $\mathbb{N}\to\mathbb{R}$;
+\texttt{step r N u} implements one step of \eqref{eq:scheme} and returns $0$
+at indices outside $1,\dots,N$.
+\begin{itemize}
+\item C1: \texttt{HeatMax.step\_bound} (one step), \texttt{HeatMax.iterate\_bound} (all $n$, via \texttt{(step r N)\^{}[n]}).
+Hypotheses and conclusions are restricted to indices $j\le N+1$, matching the theorem.
+\item C2: \texttt{HeatMax.step\_alt\_two}, \texttt{HeatMax.not\_bound\_of\_half\_lt}.
+\item Non-vacuity: an \texttt{example} instantiates \texttt{iterate\_bound} with $r=1/2$ and the datum of C2.
+\end{itemize}
+No external results are assumed. Build status is reported in the repository README.
+
+\section{Limitations}
+Only the maximum-norm bound is treated; convergence, $\ell^2$ (von Neumann)
+stability and non-homogeneous boundary data are not addressed. C2 shows that
+the norm bound fails for $r>1/2$ for one datum and one $N$; it does not prove
+growth of $\|u^n\|_\infty$ as $n\to\infty$.
+
+\end{document}

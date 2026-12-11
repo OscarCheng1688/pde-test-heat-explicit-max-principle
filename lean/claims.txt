@@ -1,0 +1,6 @@
+# root: HeatMax
+# 每行：ClaimID  完整声明名
+C1  HeatMax.step_bound
+C1  HeatMax.iterate_bound
+C2  HeatMax.step_alt_two
+C2  HeatMax.not_bound_of_half_lt
