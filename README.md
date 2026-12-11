@@ -8,10 +8,10 @@ Pipeline test: a Lean 4 / Mathlib formalization of the **classical, known** disc
 
 | ID | Paper proof | Lean | Last passing build | Independent review |
 |---|---|---|---|---|
-| C1 | complete (Thm 2.1); known result | formalized (`HeatMax.step_bound`, `HeatMax.iterate_bound`) | [run 48761155387](https://github.com/OscarCheng1688/pde-test-heat-explicit-max-principle/actions/runs/48761155387) (commit 07d6e34) | not reviewed |
-| C2 | complete (Prop 2.2); known result | formalized (`HeatMax.step_alt_two`, `HeatMax.not_bound_of_half_lt`) | [run 48761155387](https://github.com/OscarCheng1688/pde-test-heat-explicit-max-principle/actions/runs/48761155387) (commit 07d6e34) | not reviewed |
+| C1 | complete (Thm 2.1); known result | formalized (`HeatMax.step_bound`, `HeatMax.iterate_bound`) | [run 48764558833](https://github.com/OscarCheng1688/pde-test-heat-explicit-max-principle/actions/runs/48764558833) (commit f23d262) | verified in the review of commit a80f843; statements unchanged since |
+| C2 | complete (Prop 2.2); known result | formalized (`HeatMax.step_alt_two`, `HeatMax.not_bound_of_half_lt`, `HeatMax.not_max_principle_of_half_lt`) | [run 48764558833](https://github.com/OscarCheng1688/pde-test-heat-explicit-max-principle/actions/runs/48764558833) (commit f23d262) | first two declarations verified in the review of commit a80f843; `not_max_principle_of_half_lt` (added later) not yet reviewed |
 
-"Formalized" means: the build passes with Mathlib `v4.36.0` / Lean `v4.36.0`, no `sorry` or other forbidden constructs, and `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. The Lean sources have not changed since commit 07d6e34. The match between the Lean statements and the paper is described in `CLAIMS.md` and in the paper's Formalization section.
+"Formalized" means: the build passes with Mathlib `v4.36.0` / Lean `v4.36.0`, no `sorry` or other forbidden constructs, and `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. The linked run was made on commit f23d262, the last commit that changed `lean/`; later commits change only documentation. The match between the Lean statements and the paper is described in `CLAIMS.md` and in the paper's Formalization section.
 
 ## Reproduce the build
 

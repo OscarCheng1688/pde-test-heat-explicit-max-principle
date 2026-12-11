@@ -57,19 +57,19 @@ $u^1_2=-1+r(1-2(-1)+1)=4r-1$, and $4r-1>1$ iff $r>1/2$.
 \end{proof}
 
 \section{Formalization}
-Lean file \texttt{HeatMax/Basic.lean}. Grid functions are maps $\mathbb{N}\to\mathbb{R}$;
+Lean file \texttt{lean/HeatMax/Basic.lean}. Grid functions are maps $\mathbb{N}\to\mathbb{R}$;
 \texttt{step r N u} implements one step of \eqref{eq:scheme} and returns $0$
 at indices outside $1,\dots,N$.
 \begin{itemize}
 \item C1: \texttt{HeatMax.step\_bound} (one step), \texttt{HeatMax.iterate\_bound} (all $n$, via \texttt{(step r N)\^{}[n]}).
 Hypotheses and conclusions are restricted to indices $j\le N+1$, matching the theorem.
-\item C2: \texttt{HeatMax.step\_alt\_two}, \texttt{HeatMax.not\_bound\_of\_half\_lt}.
+\item C2: \texttt{HeatMax.step\_alt\_two}, \texttt{HeatMax.not\_bound\_of\_half\_lt}, and the packaged statement \texttt{HeatMax.not\_max\_principle\_of\_half\_lt}: for every $r>1/2$ the datum of Proposition~\ref{prop:C2} satisfies the hypothesis of Theorem~\ref{thm:C1} with $M=1$, but the conclusion of Theorem~\ref{thm:C1} fails after one step.
 \item Non-vacuity: an \texttt{example} instantiates \texttt{iterate\_bound} with $r=1/2$ and the datum of C2.
 \end{itemize}
 No external results are assumed. The file builds against Lean and Mathlib \texttt{v4.36.0}
-without \texttt{sorry}; all four declarations listed above depend only on the standard
+without \texttt{sorry}; all five declarations listed above depend only on the standard
 axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}
-(GitHub Actions run 48761155387).
+(GitHub Actions run 48764558833 on commit f23d262; the directory \texttt{lean/} is unchanged in later commits).
 
 \section{Limitations}
 Only the maximum-norm bound is treated; convergence, $\ell^2$ (von Neumann)
