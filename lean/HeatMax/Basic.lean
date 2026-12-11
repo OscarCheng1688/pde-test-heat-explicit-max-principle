@@ -79,23 +79,21 @@ theorem alt_bound : ∀ j, j ≤ 3 + 1 → |alt j| ≤ 1 := by
 
 theorem alt_one : alt 1 = 1 := by
   unfold alt
-  rw [if_neg (show ¬ ((1 : ℕ) = 2) by decide),
-    if_pos (show (1 : ℕ) ≤ 1 ∧ (1 : ℕ) ≤ 3 by decide)]
+  norm_num
 
 theorem alt_two : alt 2 = -1 := by
   unfold alt
-  rw [if_pos (show (2 : ℕ) = 2 from rfl)]
+  norm_num
 
 theorem alt_three : alt 3 = 1 := by
   unfold alt
-  rw [if_neg (show ¬ ((3 : ℕ) = 2) by decide),
-    if_pos (show (1 : ℕ) ≤ 3 ∧ (3 : ℕ) ≤ 3 by decide)]
+  norm_num
 
 theorem step_alt_two (r : ℝ) : step r 3 alt 2 = 4 * r - 1 := by
-  unfold step
-  rw [if_pos (show (1 : ℕ) ≤ 2 ∧ (2 : ℕ) ≤ 3 by decide)]
-  show alt 2 + r * (alt 3 - 2 * alt 2 + alt 1) = 4 * r - 1
-  rw [alt_one, alt_two, alt_three]
+  have h : step r 3 alt 2 = alt 2 + r * (alt 3 - 2 * alt 2 + alt 1) := by
+    unfold step
+    norm_num
+  rw [h, alt_one, alt_two, alt_three]
   ring
 
 /-- C2: for every `r > 1/2` the maximum-norm bound of C1 fails after one step. -/
@@ -103,6 +101,15 @@ theorem not_bound_of_half_lt {r : ℝ} (hr : 1 / 2 < r) : 1 < |step r 3 alt 2| :
   rw [step_alt_two]
   have h : 0 < 4 * r - 1 := by linarith
   rw [abs_of_pos h]
+  linarith
+
+/-- C2 (packaged): for every `r > 1/2`, the datum `alt` satisfies the hypothesis of
+C1 with `M = 1` on the grid `0, …, 4`, but the conclusion of C1 fails after one step. -/
+theorem not_max_principle_of_half_lt {r : ℝ} (hr : 1 / 2 < r) :
+    (∀ j, j ≤ 3 + 1 → |alt j| ≤ 1) ∧ ¬ (∀ j, j ≤ 3 + 1 → |step r 3 alt j| ≤ 1) := by
+  refine ⟨alt_bound, fun h => ?_⟩
+  have h2 := h 2 (by norm_num)
+  have h3 := not_bound_of_half_lt hr
   linarith
 
 /-- The hypotheses of `iterate_bound` are satisfiable by a nonzero datum. -/
