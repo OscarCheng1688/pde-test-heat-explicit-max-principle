@@ -25,10 +25,14 @@ The explicit scheme reads
 \begin{equation}\label{eq:scheme}
 u^{n+1}_j=u^n_j+r\,(u^n_{j+1}-2u^n_j+u^n_{j-1}),\quad 1\le j\le N,\qquad u^{n+1}_0=u^{n+1}_{N+1}=0.
 \end{equation}
-The stability of \eqref{eq:scheme} in the maximum norm under $r\le 1/2$ is
-classical textbook material on finite difference methods. No reference was
-opened during the session in which this draft was written, so precise citations
-are deliberately omitted and will be added only after the sources have been checked.
+The stability of \eqref{eq:scheme} in the maximum norm under $r\le 1/2$, and its
+failure for $r>1/2$, are classical textbook material on finite difference methods
+for parabolic equations; see e.g.\ the treatment of parabolic equations in one
+space variable in \cite[Ch.~2]{MM05}. (Only the publisher's table of contents of
+\cite{MM05} was consulted; we do not claim a specific theorem number there.)
+\emph{Both results below are known.} The contribution of this note is only a
+machine-checked Lean~4/Mathlib proof of them, produced as a test of a research
+pipeline.
 
 \section{Main results}
 \begin{theorem}[C1]\label{thm:C1}
@@ -69,5 +73,11 @@ Only the maximum-norm bound is treated; convergence, $\ell^2$ (von Neumann)
 stability and non-homogeneous boundary data are not addressed. C2 shows that
 the norm bound fails for $r>1/2$ for one datum and one $N$; it does not prove
 growth of $\|u^n\|_\infty$ as $n\to\infty$.
+
+\begin{thebibliography}{9}
+\bibitem{MM05} K.~W. Morton and D.~F. Mayers, \emph{Numerical Solution of Partial
+Differential Equations: An Introduction}, 2nd ed., Cambridge University Press, 2005.
+DOI: 10.1017/CBO9780511812248.
+\end{thebibliography}
 
 \end{document}
