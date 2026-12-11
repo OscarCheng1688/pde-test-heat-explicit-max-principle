@@ -66,7 +66,10 @@ Hypotheses and conclusions are restricted to indices $j\le N+1$, matching the th
 \item C2: \texttt{HeatMax.step\_alt\_two}, \texttt{HeatMax.not\_bound\_of\_half\_lt}.
 \item Non-vacuity: an \texttt{example} instantiates \texttt{iterate\_bound} with $r=1/2$ and the datum of C2.
 \end{itemize}
-No external results are assumed. Build status is reported in the repository README.
+No external results are assumed. The file builds against Lean and Mathlib \texttt{v4.36.0}
+without \texttt{sorry}; all four declarations listed above depend only on the standard
+axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}
+(GitHub Actions run 48761155387).
 
 \section{Limitations}
 Only the maximum-norm bound is treated; convergence, $\ell^2$ (von Neumann)
